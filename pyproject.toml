@@ -12,13 +12,13 @@ dev = [
   "pytest>=9.0.2",
   "pytest-cov>=7.0.0",
   "pyotp==2.10.0",
-  "homeassistant==2026.11.2",
-  "pytest-homeassistant==2026.11.2",
+  "homeassistant==2026.11.3",
+  "pytest-homeassistant==2026.11.3",
   # Pinned by the test plugin, and imported directly by the snapshot tests.
   "syrupy==6.1.1",
 
   # The runtime closure of the dev config's `default_config`, at the versions
-  # Home Assistant 2026.11.2 pins, so `mise run dev` runs with `--skip-pip` and a
+  # Home Assistant pins, so `mise run dev` runs with `--skip-pip` and a
   # `uv sync` never leaves the instance in recovery mode. Only the entries the
   # test plugin does not already pull in are listed; DEV.md has the command that
   # regenerates this list after a Home Assistant bump.
@@ -38,7 +38,7 @@ dev = [
   "ha-ffmpeg==3.2.2",
   "habluetooth==7.1.2",
   "hassil==3.12.1",
-  "home-assistant-frontend==20261028.6",
+  "home-assistant-frontend==20261028.8",
   "home-assistant-intents==2026.10.27",
   "infrared-protocols==10.5.0",
   "matter-ble-proxy==0.7.1",
