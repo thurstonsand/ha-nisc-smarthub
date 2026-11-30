@@ -6,13 +6,13 @@ Sources: Cobb EMC's [NiteFlex rate schedule PDF, effective 2026-01-01](https://w
 
 Residential Service Schedule "NiteFlex", effective January 1, 2026. Single-phase family dwellings, individually metered. Twelve-month commitment.
 
-| Component | Definition | Rate |
-| --- | --- | --- |
-| Service charge | per month | $33.00 |
-| On-Peak | 1:00 PM – 9:00 PM | 14.0¢ / kWh |
-| Off-Peak | 6:00 AM – 1:00 PM and 9:00 PM – 12:00 AM | 7.5¢ / kWh |
-| Super Off-Peak, first 400 kWh per month | 12:00 AM – 6:00 AM | 0.0¢ / kWh |
-| Super Off-Peak, after 400 kWh per month | 12:00 AM – 6:00 AM | 5.0¢ / kWh |
+| Component                               | Definition                               | Rate        |
+| --------------------------------------- | ---------------------------------------- | ----------- |
+| Service charge                          | per month                                | $33.00      |
+| On-Peak                                 | 1:00 PM – 9:00 PM                        | 14.0¢ / kWh |
+| Off-Peak                                | 6:00 AM – 1:00 PM and 9:00 PM – 12:00 AM | 7.5¢ / kWh  |
+| Super Off-Peak, first 400 kWh per month | 12:00 AM – 6:00 AM                       | 0.0¢ / kWh  |
+| Super Off-Peak, after 400 kWh per month | 12:00 AM – 6:00 AM                       | 5.0¢ / kWh  |
 
 Periods apply on weekends and holidays the same as weekdays (NiteFlex FAQ). Billing is on hourly AMI reads; a missed read is estimated from history for that hour.
 
@@ -39,12 +39,12 @@ From the `billing` endpoint on 2026-09-11:
 
 From the hourly usage statistic gagata's integration wrote (312 hours, 13 days), bucketed with the same wall-clock boundaries the schedule states (the later `TIME_OF_USE` pull agreed with this bucketing on the days compared):
 
-| Period | kWh | Share | Cost at published rates |
-| --- | --- | --- | --- |
-| Super Off-Peak | 109.4 | 19% | $0.00 (109 of 400 free) |
-| Off-Peak | 207.3 | 35% | $15.55 |
-| On-Peak | 267.4 | 46% | $37.44 |
-| **Total** | **584.1** | | **$52.99** energy + $33.00 service = **$85.99** |
+| Period         | kWh       | Share | Cost at published rates                         |
+| -------------- | --------- | ----- | ----------------------------------------------- |
+| Super Off-Peak | 109.4     | 19%   | $0.00 (109 of 400 free)                         |
+| Off-Peak       | 207.3     | 35%   | $15.55                                          |
+| On-Peak        | 267.4     | 46%   | $37.44                                          |
+| **Total**      | **584.1** |       | **$52.99** energy + $33.00 service = **$85.99** |
 
 Blended energy rate $0.0907/kWh. Super Off-Peak averages about 7 kWh/day, projecting to roughly **210 kWh per 30-day cycle**, so the 400 kWh allowance is not reached and the cycle boundary currently changes the cost by zero dollars. On-Peak carries 46% of consumption at the highest rate; every kWh shifted from On-Peak to unused Super Off-Peak is worth 14¢.
 

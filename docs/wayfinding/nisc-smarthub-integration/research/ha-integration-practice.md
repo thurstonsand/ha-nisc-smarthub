@@ -108,7 +108,12 @@ The [integration blueprint's develop script](https://github.com/ludeeus/integrat
 **Core says:** the [REST API](https://developers.home-assistant.io/docs/api/rest/) accepts `Authorization: Bearer TOKEN`; `GET /api/states`, `/api/config`, and `/api/error_log` support inspection. The [WebSocket API](https://developers.home-assistant.io/docs/api/websocket/) connects at `/api/websocket`, sends `auth_required`, accepts `{"type":"auth","access_token":"..."}`, and returns `auth_ok`; authenticated clients can send `get_states` or subscribe to `state_changed`. Long-lived tokens can be created from an authenticated WebSocket connection with [the documented auth command](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token):
 
 ```json
-{"id": 1, "type": "auth/long_lived_access_token", "client_name": "nisc-smarthub-local-agent", "lifespan": 365}
+{
+  "id": 1,
+  "type": "auth/long_lived_access_token",
+  "client_name": "nisc-smarthub-local-agent",
+  "lifespan": 365
+}
 ```
 
 The lifespan is in days. Save the returned token securely; HA does not retain the token string for later retrieval. **Our call:** complete local onboarding once, use a local-only credential/token kept outside the repo, and inspect with:

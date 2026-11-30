@@ -13,7 +13,7 @@ Produce `HA_DEV.md` at the repo root from the agent material in [`jpawlowski/hac
 
 Rules for the harvest:
 
-- Keep what applies to *this* integration: a cloud-polling, config-flow-only integration with a coordinator, sensor entities, external statistics, diagnostics, translations, and tests. Drop what does not: device platforms we will never have (switch, fan, number, select, button), device triggers, repairs UI, subentries, template-sync machinery, devcontainer and Copilot workflow, `script/*` wrappers (we use mise), and the "which repository is this" preamble.
+- Keep what applies to _this_ integration: a cloud-polling, config-flow-only integration with a coordinator, sensor entities, external statistics, diagnostics, translations, and tests. Drop what does not: device platforms we will never have (switch, fan, number, select, button), device triggers, repairs UI, subentries, template-sync machinery, devcontainer and Copilot workflow, `script/*` wrappers (we use mise), and the "which repository is this" preamble.
 - Copy-paste as much as is reasonable; small edits to make cut sections flow are fine. Do not rewrite into a different voice.
 - Fix references so they point at real things here: mise tasks instead of `script/lint`; no `.agents/instructions/` routing table unless the files are actually brought over (decide: inline the relevant instruction content into `HA_DEV.md` sections rather than importing eighteen files).
 - Cite the source repository and commit at the top.

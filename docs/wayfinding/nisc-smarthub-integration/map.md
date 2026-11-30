@@ -15,7 +15,7 @@ An accepted design doc in `docs/designs/` with a handoff-safe implementation pla
 - Standing decisions from charting (2026-09-11):
   - **Name**: repo `ha-nisc-smarthub`, domain `nisc_smarthub`, statistic prefix `nisc_smarthub:`. Vendor-exact; gagata's domain is `smarthub`, and the two must be able to coexist on one instance during migration.
   - **Replace, don't coexist.** One scraper emits usage and cost from the same response; gagata's is uninstalled at cutover and the grid source repointed. Two scrapers with separate revision windows can disagree about the hour they sit next to.
-  - **Fresh implementation.** Port the SmartHub client *logic* (auth with TOTP, poll, parsing) from gagata's with attribution, not the code. Follow Home Assistant Core's style where it has an opinion; otherwise straightforward and maintainable.
+  - **Fresh implementation.** Port the SmartHub client _logic_ (auth with TOTP, poll, parsing) from gagata's with attribution, not the code. Follow Home Assistant Core's style where it has an opinion; otherwise straightforward and maintainable.
   - **Tariff interface now, NiteFlex only.** Periods come from the SmartHub TOU series, never inferred from wall-clock hours. The seam admits a flat-rate tariff later; that implementation is out of scope here.
   - **Rates are user-editable in the config flow**, seeded with published defaults. How rate changes carry an effective date and how a user backfills after missing one is the tariff ticket's question.
   - **Statistics (v1)**: usage total hourly kWh, usage per period hourly kWh, cost total hourly USD. No daily rollups, no per-period cost, no net metering.

@@ -56,17 +56,33 @@ GET /services/secured/service-locations/<loc>     200
 with Bearer and username headers, no query parameters needed. The body is a flat object about the premise, with no pricing anywhere in it:
 
 ```json
-{"id": "<loc>", "zipCode": "...", "serviceDescription": "Electric Residential Service",
- "address": "...", "city": "...", "county": "...", "state": "...", "latitude": "...", "longitude": "...",
- "revenueAreaId": "...", "taxDistrictId": "...", "franchiseTaxId": "...", "otherTaxJurisdictionId": "...",
- "schoolDistrictId": "...", "censusBlockNumber": "...", "locationType": "...", "serviceArea": "...", "uuid": "..."}
+{
+  "id": "<loc>",
+  "zipCode": "...",
+  "serviceDescription": "Electric Residential Service",
+  "address": "...",
+  "city": "...",
+  "county": "...",
+  "state": "...",
+  "latitude": "...",
+  "longitude": "...",
+  "revenueAreaId": "...",
+  "taxDistrictId": "...",
+  "franchiseTaxId": "...",
+  "otherTaxJurisdictionId": "...",
+  "schoolDistrictId": "...",
+  "censusBlockNumber": "...",
+  "locationType": "...",
+  "serviceArea": "...",
+  "uuid": "..."
+}
 ```
 
 `createProrations` is false and `speedTestLocation` is false; the rest is geography and tax jurisdiction bookkeeping. The three tax id fields are worth passing to the bill-anatomy ticket, since they are the utility's own statement of which jurisdictions apply to this premise, but they are ids into NISC's tables and carry no rates.
 
 Speculative read-only names went nowhere: `secured/rate-schedules`, `secured/rate-schedule`, `secured/tariffs`, `secured/rate-comparison`, `secured/rate-analysis`, `secured/utility-rates`, and `secured/rates/schedules` are all HTML 404. Nothing that suggests mutation was called.
 
-**Verdict**: SmartHub tells you *which* schedule a member is on and never what it costs. `user-data` gives `activeRateSchedules = ['NFON:COBB', 'NFOFF:COBB', 'NFSOF:COBB']`, `billing` gives `primaryRateScheduleId = "NFON"` and the meter's `rateSchedule`, and that is the end of it. Codes and identifiers, no prices. Which is consistent with the rest of the API: the portal computes bills server-side and only ever ships the result.
+**Verdict**: SmartHub tells you _which_ schedule a member is on and never what it costs. `user-data` gives `activeRateSchedules = ['NFON:COBB', 'NFOFF:COBB', 'NFSOF:COBB']`, `billing` gives `primaryRateScheduleId = "NFON"` and the meter's `rateSchedule`, and that is the end of it. Codes and identifiers, no prices. Which is consistent with the rest of the API: the portal computes bills server-side and only ever ships the result.
 
 ## Cobb EMC's own site
 

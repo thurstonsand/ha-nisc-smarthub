@@ -63,7 +63,24 @@ Set the instance's timezone to the portal's before configuring the entry. The cl
 Pointing the Energy dashboard at the entry's statistics is one `energy/save_prefs` call. The grid source schema in 2026.10.4 is flat, and it is strict: `cost_adjustment_day` is required, `name` and `stat_power` are refused when sent as `null`, and everything else takes an explicit `null`.
 
 ```json
-{"type": "energy/save_prefs", "energy_sources": [{"type": "grid", "stat_energy_from": "nisc_smarthub:<account>_<location>_usage", "stat_energy_to": null, "stat_cost": "nisc_smarthub:<account>_<location>_cost", "entity_energy_price": null, "number_energy_price": null, "stat_compensation": null, "entity_energy_price_export": null, "number_energy_price_export": null, "cost_adjustment_day": 0.0}], "device_consumption": []}
+{
+  "type": "energy/save_prefs",
+  "energy_sources": [
+    {
+      "type": "grid",
+      "stat_energy_from": "nisc_smarthub:<account>_<location>_usage",
+      "stat_energy_to": null,
+      "stat_cost": "nisc_smarthub:<account>_<location>_cost",
+      "entity_energy_price": null,
+      "number_energy_price": null,
+      "stat_compensation": null,
+      "entity_energy_price_export": null,
+      "number_energy_price_export": null,
+      "cost_adjustment_day": 0.0
+    }
+  ],
+  "device_consumption": []
+}
 ```
 
 Repeated failed logins lock the SmartHub account for about forty minutes. Get the TOTP secret right before driving the config flow, and never script a retry loop around a login.

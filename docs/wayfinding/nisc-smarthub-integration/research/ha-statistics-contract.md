@@ -19,15 +19,15 @@ Both public Python entry points have this signature, with the same parameter typ
 
 `StatisticMetaData` is a `TypedDict` with these required keys; nullable means the key is present with a `None` value, not omitted. [Type declarations][types]
 
-| Key | Python type | Usage value | Cost value |
-| --- | --- | --- | --- |
-| `mean_type` | `StatisticMeanType` | `StatisticMeanType.NONE` | `StatisticMeanType.NONE` |
-| `has_sum` | `bool` | `True` | `True` |
-| `name` | `str \| None` | Human-readable name | Human-readable name |
-| `source` | `str` | `"nisc_smarthub"` | `"nisc_smarthub"` |
-| `statistic_id` | `str` | `"nisc_smarthub:<usage_name>"` | `"nisc_smarthub:<cost_name>"` |
-| `unit_class` | `str \| None` | `"energy"` | `None` |
-| `unit_of_measurement` | `str \| None` | `"kWh"` | `"USD"` |
+| Key                   | Python type         | Usage value                    | Cost value                    |
+| --------------------- | ------------------- | ------------------------------ | ----------------------------- |
+| `mean_type`           | `StatisticMeanType` | `StatisticMeanType.NONE`       | `StatisticMeanType.NONE`      |
+| `has_sum`             | `bool`              | `True`                         | `True`                        |
+| `name`                | `str \| None`       | Human-readable name            | Human-readable name           |
+| `source`              | `str`               | `"nisc_smarthub"`              | `"nisc_smarthub"`             |
+| `statistic_id`        | `str`               | `"nisc_smarthub:<usage_name>"` | `"nisc_smarthub:<cost_name>"` |
+| `unit_class`          | `str \| None`       | `"energy"`                     | `None`                        |
+| `unit_of_measurement` | `str \| None`       | `"kWh"`                        | `"USD"`                       |
 
 `has_mean: NotRequired[bool]` is an additional optional key retained only for compatibility. `StatisticMeanType` is an `IntEnum`: `NONE=0`, `ARITHMETIC=1`, `CIRCULAR=2`. `StatisticData` requires `start: datetime`; its optional numeric keys `state`, `sum`, `min`, `max`, `mean`, and `mean_weight` are typed `float`, and optional `last_reset` is `datetime | None`. There is no imported `change` field. [Type declarations][types]
 

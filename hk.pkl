@@ -10,11 +10,8 @@ local linters = new Mapping<String, Step> {
   ["ruff-check"] = (Builtins.ruff) {}
   ["ruff-format"] = (Builtins.ruff_format) {}
 
-  ["markdownlint"] {
-    glob = "**/*.md"
-    exclude = "**/node_modules/**"
-    check = "markdownlint-cli2 --no-globs {{files}}"
-    fix = "markdownlint-cli2 --no-globs --fix {{files}}"
+  ["biome"] = (Builtins.biome) {
+    glob = List("**/*.md")
   }
 
   // No glob: basedpyright reads pyproject.toml and judges the project as a whole,

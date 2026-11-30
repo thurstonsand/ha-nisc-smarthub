@@ -1,6 +1,6 @@
 # Appliance cutover: from gagata's `smarthub` to `nisc_smarthub`
 
-The production Home Assistant is an appliance. Nothing is installed on it by hand; every step below goes through the `home-assistant` MCP server, its REST proxy, or its WebSocket commands. This runbook is written before the cutover; steps marked *unverified* have not been exercised against the appliance and their call shapes come from the tool descriptions, not from a run.
+The production Home Assistant is an appliance. Nothing is installed on it by hand; every step below goes through the `home-assistant` MCP server, its REST proxy, or its WebSocket commands. This runbook is written before the cutover; steps marked _unverified_ have not been exercised against the appliance and their call shapes come from the tool descriptions, not from a run.
 
 Never write credentials into this file, a chat, or a log. They live in 1Password item `4l6swgjzetxapzc65weiadfdwi` in the `agent` vault, section `SmartHub`.
 
@@ -23,7 +23,7 @@ Verify: `gh release view v0.1.0-rc.1` shows a pre-release whose `manifest.json` 
 
 ## 1. Install through HACS
 
-Through MCP (`ha_manage_hacs`), add `https://github.com/thurstonsand/ha-nisc-smarthub` as a custom repository of category integration, then download it. HACS offers a pre-release only when the repository is set to show them; set that on the repository entry first. *Unverified*: the exact argument names of `ha_manage_hacs` for "add custom repository" and "show pre-releases"; read the tool description at the time.
+Through MCP (`ha_manage_hacs`), add `https://github.com/thurstonsand/ha-nisc-smarthub` as a custom repository of category integration, then download it. HACS offers a pre-release only when the repository is set to show them; set that on the repository entry first. _Unverified_: the exact argument names of `ha_manage_hacs` for "add custom repository" and "show pre-releases"; read the tool description at the time.
 
 Restart with `ha_restart confirm: true` (about 75 s).
 
@@ -44,13 +44,20 @@ Verify: the flow returns `create_entry`; the entry state is `loaded`; the debug 
 Over the WebSocket API:
 
 ```json
-{"type": "recorder/list_statistic_ids", "statistic_type": "sum"}
+{ "type": "recorder/list_statistic_ids", "statistic_type": "sum" }
 ```
 
 Expect five ids with the `nisc_smarthub:` prefix: `_usage`, `_usage_on_peak`, `_usage_off_peak`, `_usage_super_off_peak`, `_cost`.
 
 ```json
-{"type": "recorder/statistics_during_period", "start_time": "2026-09-01T04:00:00+00:00", "end_time": "2026-09-04T04:00:00+00:00", "statistic_ids": ["nisc_smarthub:<account>_<location>_usage"], "period": "hour", "types": ["state", "sum"]}
+{
+  "type": "recorder/statistics_during_period",
+  "start_time": "2026-09-01T04:00:00+00:00",
+  "end_time": "2026-09-04T04:00:00+00:00",
+  "statistic_ids": ["nisc_smarthub:<account>_<location>_usage"],
+  "period": "hour",
+  "types": ["state", "sum"]
+}
 ```
 
 Expect 72 rows whose states sum to 157.55 kWh, the number the local instance and the fixtures agree on. Chunk reads at five days or fewer; the MCP output guard truncates larger results.
@@ -62,7 +69,24 @@ Check `repairs/list_issues`: no `nisc_smarthub` issue is expected on the applian
 Read the current preferences with `energy/get_prefs`, then save them back with the grid source changed. The schema is flat and strict: `cost_adjustment_day` is required, `name` and `stat_power` must be omitted rather than sent as `null`.
 
 ```json
-{"type": "energy/save_prefs", "energy_sources": [{"type": "grid", "stat_energy_from": "nisc_smarthub:<account>_<location>_usage", "stat_energy_to": null, "stat_cost": "nisc_smarthub:<account>_<location>_cost", "entity_energy_price": null, "number_energy_price": null, "stat_compensation": null, "entity_energy_price_export": null, "number_energy_price_export": null, "cost_adjustment_day": 0}], "device_consumption": []}
+{
+  "type": "energy/save_prefs",
+  "energy_sources": [
+    {
+      "type": "grid",
+      "stat_energy_from": "nisc_smarthub:<account>_<location>_usage",
+      "stat_energy_to": null,
+      "stat_cost": "nisc_smarthub:<account>_<location>_cost",
+      "entity_energy_price": null,
+      "number_energy_price": null,
+      "stat_compensation": null,
+      "entity_energy_price_export": null,
+      "number_energy_price_export": null,
+      "cost_adjustment_day": 0
+    }
+  ],
+  "device_consumption": []
+}
 ```
 
 Keep every other source and device from `energy/get_prefs` in the payload; `save_prefs` replaces the whole object.
@@ -75,11 +99,11 @@ Verify: `energy/validate` returns no issues; the dashboard shows kWh and dollar 
 2. Enumerate its statistics: `recorder/list_statistic_ids` filtered on the `smarthub:` prefix. Expect the hourly id and possibly the daily one, nothing else.
 3. Clear exactly those ids:
 
-    ```json
-    {"type": "recorder/clear_statistics", "statistic_ids": ["smarthub:smarthub_energy_sensor_<account>_<location>", "smarthub:smarthub_energy_sensor_daily_<account>_<location>"]}
-    ```
+   ```json
+   {"type": "recorder/clear_statistics", "statistic_ids": ["smarthub:smarthub_energy_sensor_<account>_<location>", "smarthub:smarthub_energy_sensor_daily_<account>_<location>"]}
+   ```
 
-4. Remove the `gagata/ha-smarthub-energy-sensor` repository from HACS (*unverified* argument shape).
+4. Remove the `gagata/ha-smarthub-energy-sensor` repository from HACS (_unverified_ argument shape).
 
 Verify: `recorder/list_statistic_ids` shows no `smarthub:` id; `energy/validate` is still clean.
 

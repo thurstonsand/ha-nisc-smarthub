@@ -110,16 +110,16 @@ Amended after the second review (2026-09-11): the cycle sensors and the allowanc
 ```yaml
 nisc_smarthub.reconcile:
   config_entry_id: str
-  from: date = history floor        # full pass from this day; never clears rows
+  from: date = history floor # full pass from this day; never clears rows
 
 nisc_smarthub.finalize_cycle:
   config_entry_id: str
-  cycle_start: date                 # identifies the cycle
-  read_start: date                  # actual read dates replace the calendar bounds
+  cycle_start: date # identifies the cycle
+  read_start: date # actual read dates replace the calendar bounds
   read_end: date
   service_charge: float
   pca_factor: float
-  tax: float                        # the bill's tax line
+  tax: float # the bill's tax line
   bill_total: float
 
 nisc_smarthub.unfinalize_cycle:

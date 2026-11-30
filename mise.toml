@@ -8,7 +8,7 @@ hk = "2.14.0"
 # does not know mise's `jactionlint` shorthand, so the backend is spelled out.
 "aqua:jdx/jactionlint" = "2.6.0"
 shellcheck = "0.11.0"
-markdownlint-cli2 = "0.24.2"
+biome = "2.6.9"
 fnox = "1.50.0"
 "1password-cli" = "2.42.0"
 
@@ -79,12 +79,12 @@ description = "Apply jactionlint's safe fixes to GitHub Actions workflows"
 run = "hk fix --all --step jactionlint"
 
 [tasks."docs:lint"]
-description = "Lint Markdown"
-run = "markdownlint-cli2"
+description = "Check Markdown with Biome"
+run = "biome check"
 
 [tasks."docs:lint:fix"]
-description = "Autofix Markdown lint findings"
-run = "markdownlint-cli2 --fix"
+description = "Format Markdown with Biome"
+run = "biome check --write"
 
 [tasks."python:lint"]
 description = "Report ruff lint findings"
