@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, tzinfo
 from enum import StrEnum
 import logging
-from typing import Final
+from typing import TYPE_CHECKING, Final
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_LOCATION, CONF_PASSWORD
@@ -223,6 +223,9 @@ def plan_window(
 class NiscSmartHubCoordinator(DataUpdateCoordinator[SmartHubData]):
     """Logs in, polls one service location, and writes its statistics."""
 
+    if TYPE_CHECKING:
+        config_entry: ConfigEntry
+
     def __init__(
         self,
         hass: HomeAssistant,
@@ -232,7 +235,7 @@ class NiscSmartHubCoordinator(DataUpdateCoordinator[SmartHubData]):
         store: CycleStore,
     ) -> None:
         """Initialize the coordinator for one config entry."""
-        super().__init__(
+        super().__init__(  # pyright: ignore[reportUnknownMemberType]  # Core's Undefined sentinel
             hass,
             _LOGGER,
             config_entry=entry,

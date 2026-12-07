@@ -2,15 +2,15 @@ min_version = "2026.11.15"
 
 [tools]
 python = "3.14.10"
-uv = "0.13.10"
-hk = "2.14.0"
+uv = "0.13.13"
+hk = "2.15.0"
 # hk's check and fix hooks run jactionlint, which runs shellcheck over every `run:` script. Renovate
 # does not know mise's `jactionlint` shorthand, so the backend is spelled out.
-"aqua:jdx/jactionlint" = "2.6.0"
-shellcheck = "0.11.0"
-biome = "2.6.9"
-fnox = "1.50.0"
-"1password-cli" = "2.42.0"
+"aqua:jdx/jactionlint" = "2.7.0"
+shellcheck = "0.12.0"
+biome = "2.6.10"
+fnox = "1.51.0"
+"1password-cli" = "2.43.0"
 
 [settings]
 # hk publishes no Intel macOS build, so no lockfile can cover that platform; locks cover every

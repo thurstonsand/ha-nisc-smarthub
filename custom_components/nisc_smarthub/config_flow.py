@@ -397,7 +397,7 @@ class NiscSmartHubConfigFlow(ConfigFlow, domain=DOMAIN):
                 entry.data[CONF_HOST], entry.data[CONF_EMAIL], user_input
             )
             if error is None:
-                return self.async_update_reload_and_abort(
+                return self.async_update_reload_and_abort(  # pyright: ignore[reportUnknownMemberType]  # Core's Undefined sentinel
                     entry, data_updates=user_input, reason="reauth_successful"
                 )
             errors["base"] = error
@@ -462,7 +462,7 @@ class NiscSmartHubConfigFlow(ConfigFlow, domain=DOMAIN):
                 # The reload that ends this flow builds a fresh coordinator,
                 # and a fresh coordinator's first run is a full pass, so the
                 # hours this version governs reprice without asking for it.
-                return self.async_update_reload_and_abort(
+                return self.async_update_reload_and_abort(  # pyright: ignore[reportUnknownMemberType]  # Core's Undefined sentinel
                     entry,
                     data_updates={
                         CONF_RATE_VERSIONS: [
@@ -492,7 +492,7 @@ class NiscSmartHubConfigFlow(ConfigFlow, domain=DOMAIN):
                 },
             )
 
-        return self.async_update_reload_and_abort(
+        return self.async_update_reload_and_abort(  # pyright: ignore[reportUnknownMemberType]  # Core's Undefined sentinel
             entry,
             data_updates={
                 CONF_RATE_VERSIONS: [one for one in versions if one is not newest]
@@ -508,7 +508,7 @@ class NiscSmartHubConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             cycle_day = _validated_cycle_day(user_input, errors)
             if cycle_day is not None:
-                return self.async_update_reload_and_abort(
+                return self.async_update_reload_and_abort(  # pyright: ignore[reportUnknownMemberType]  # Core's Undefined sentinel
                     entry, data_updates={CONF_CYCLE_DAY: cycle_day}
                 )
 
@@ -539,7 +539,7 @@ class NiscSmartHubConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = "cannot_connect"
             else:
                 if entry.unique_id in _unique_ids(customers):
-                    return self.async_update_reload_and_abort(
+                    return self.async_update_reload_and_abort(  # pyright: ignore[reportUnknownMemberType]  # Core's Undefined sentinel
                         entry, data_updates=user_input
                     )
                 errors["base"] = "wrong_account"
@@ -612,7 +612,7 @@ class NiscSmartHubOptionsFlow(OptionsFlow):
                 # The coordinator reads the interval once, when it is built, so
                 # the options are written here and the entry reloaded onto them
                 # rather than waiting for a reload nobody asked for.
-                self.hass.config_entries.async_update_entry(entry, options=options)
+                self.hass.config_entries.async_update_entry(entry, options=options)  # pyright: ignore[reportUnknownMemberType]  # Core's Undefined sentinel
                 self.hass.config_entries.async_schedule_reload(entry.entry_id)
                 return self.async_create_entry(data=options)
 
