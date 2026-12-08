@@ -9,8 +9,6 @@ hk = "2.15.0"
 "aqua:jdx/jactionlint" = "2.7.0"
 shellcheck = "0.12.0"
 biome = "2.6.10"
-fnox = "1.51.0"
-"1password-cli" = "2.43.0"
 
 [settings]
 # hk publishes no Intel macOS build, so no lockfile can cover that platform; locks cover every
@@ -164,5 +162,5 @@ python scripts/release.py "${args[@]}"
 '''
 
 [tasks."fixtures:capture"]
-description = "Re-record the SmartHub fixtures from the live portal through the agent-vault identity"
+description = "Re-record the SmartHub fixtures from the live portal, with credentials from this machine's fnox"
 run = "fnox --no-daemon --non-interactive exec -- python scripts/capture_fixtures.py"

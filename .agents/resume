@@ -1,15 +1,9 @@
 #!/usr/bin/env bash
-# Install the agent-vault identity Amp supplies, then onboard the dev instance
-# once it is up, so the portal opens on a dashboard instead of the onboarding
-# wizard and the agent has a token to query with.
+# Onboard the dev instance once it is up, so the portal opens on a dashboard
+# instead of the onboarding wizard and the agent has a token to query with.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-
-if [ -n "${OP_SERVICE_ACCOUNT_TOKEN:-}" ]; then
-  /usr/bin/env python3 scripts/enroll_identity.py
-  unset OP_SERVICE_ACCOUNT_TOKEN
-fi
 
 if [ -f config/.agent-token ]; then
   exit 0
