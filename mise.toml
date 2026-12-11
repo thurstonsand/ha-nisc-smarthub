@@ -3,7 +3,7 @@ min_version = "2026.11.15"
 [tools]
 python = "3.14.10"
 uv = "0.13.13"
-hk = "2.15.0"
+hk = "2.16.0"
 # hk's check and fix hooks run jactionlint, which runs shellcheck over every `run:` script. Renovate
 # does not know mise's `jactionlint` shorthand, so the backend is spelled out.
 "aqua:jdx/jactionlint" = "2.7.0"
