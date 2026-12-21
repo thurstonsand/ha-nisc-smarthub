@@ -2,13 +2,13 @@ min_version = "2026.11.15"
 
 [tools]
 python = "3.14.11"
-uv = "0.13.14"
-hk = "2.16.0"
+uv = "0.14.0"
+hk = "2.17.0"
 # hk's check and fix hooks run jactionlint, which runs shellcheck over every `run:` script. Renovate
 # does not know mise's `jactionlint` shorthand, so the backend is spelled out.
-"aqua:jdx/jactionlint" = "2.7.1"
+"aqua:jdx/jactionlint" = "2.7.2"
 shellcheck = "0.12.0"
-biome = "2.6.10"
+biome = "2.6.11"
 
 [settings]
 # hk publishes no Intel macOS build, so no lockfile can cover that platform; locks cover every
@@ -34,7 +34,8 @@ depends = ["bootstrap:*"]
 
 [tasks."bootstrap:deps"]
 description = "Sync Python dependencies into .venv"
-run = "uv sync --dev"
+# Home Assistant installs its own uv into .venv, ahead of mise on PATH.
+run = '"$(mise which uv)" sync --dev'
 # pyvenv.cfg is a source so that deleting .venv resyncs it.
 sources = ["pyproject.toml", "uv.lock", ".venv/pyvenv.cfg"]
 outputs = { auto = true }
@@ -136,9 +137,9 @@ else
   ln -s ../custom_components "$link"
 fi
 if [ ! -f config/configuration.yaml ]; then
-  uv run --no-sync hass --config "$PWD/config" --script ensure_config
+  "$(mise which uv)" run --no-sync hass --config "$PWD/config" --script ensure_config
 fi
-uv run --no-sync hass --config "$PWD/config" --debug --skip-pip
+"$(mise which uv)" run --no-sync hass --config "$PWD/config" --debug --skip-pip
 """
 
 [tasks."dev:bootstrap"]
