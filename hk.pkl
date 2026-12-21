@@ -1,6 +1,6 @@
-amends "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Config.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
 // Every step is glob'd and `check` never mutates; the mutating form lives in `fix`.
 // A step with a `fix` leaves `stage` unset, which hk reads as that step's own glob.
@@ -20,7 +20,7 @@ local linters = new Mapping<String, Step> {
     check = "basedpyright"
   }
 
-  ["jactionlint"] = Builtins.jactionlint
+  ["arbitre"] = Builtins.arbitre
 }
 
 hooks {

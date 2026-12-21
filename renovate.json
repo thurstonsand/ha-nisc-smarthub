@@ -48,12 +48,6 @@
       "allowedVersions": "/^3\\.14\\.[0-9]+$/"
     },
     {
-      "description": "V3 ships as arbitre, which needs a different mise backend and hk builtin. The jactionlint backend only installs v2.",
-      "matchManagers": ["mise"],
-      "matchDepNames": ["aqua:jdx/jactionlint"],
-      "allowedVersions": "<3"
-    },
-    {
       "description": "Home Assistant Core requirements enforced by hassfest must move with the Home Assistant package.",
       "matchManagers": ["homeassistant-manifest", "pep621"],
       "matchPackageNames": ["homeassistant", "pyotp"],
