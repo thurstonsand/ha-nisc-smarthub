@@ -1,6 +1,6 @@
 # Release
 
-`ha-nisc-smarthub` is installed through HACS as a custom repository, and HACS offers the GitHub releases of this repository. There is no release workflow and no changelog: a release is a `vX.Y.Z` tag with a GitHub release whose notes GitHub generates from the commits since the previous one.
+`ha-nisc-smarthub` is installed through HACS as a custom repository, and HACS offers the GitHub releases of this repository. There is no release workflow and no changelog: a release is a `vX.Y.Z` tag with a GitHub release. GitHub generates its notes from the commits since the previous one, and written notes then replace them.
 
 HACS reads the installed version from `custom_components/nisc_smarthub/manifest.json` in the downloaded tag, so `manifest.json` on `main` carries the version of the newest release, and the tag and the manifest always agree. The `version` in `pyproject.toml` stays `0.0.0`, since HACS never reads it. `hacs.json`'s `homeassistant` is the oldest Home Assistant that HACS installs this release on.
 
@@ -15,4 +15,5 @@ Versions follow semantic versioning: a release with any new feature (an `Added` 
    - creates the annotated tag `vX.Y.Z`;
    - pushes `main` and the tag together;
    - creates the GitHub release with `gh release create --generate-notes`.
-3. A version with a pre-release component, such as `0.4.0-rc.1`, is published as a GitHub pre-release, which HACS offers only to users who set the repository to show beta versions.
+3. Replace the generated notes with written ones: `gh release edit vX.Y.Z --notes-file FILE`.
+4. A version with a pre-release component, such as `0.4.0-rc.1`, is published as a GitHub pre-release, which HACS offers only to users who set the repository to show beta versions.
